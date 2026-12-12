@@ -8,9 +8,25 @@ const downloadButton = document.querySelector('#dp-download');
 const adjustPanel = document.querySelector('#dp-adjust');
 const dragHint = document.querySelector('#drag-hint');
 const status = document.querySelector('#dp-status');
+const templateCaption = document.querySelector('#dp-template-caption');
+const templateInputs = document.querySelectorAll('input[name="dp-template"]');
 
 const frame = { x: 540, y: 526, radius: 266 };
-const template = new Image();
+const templates = {
+  abuja: {
+    image: document.querySelector('#dp-template-abuja'),
+    filename: 'wots-2026-i-will-be-attending-abuja.png'
+  },
+  manchester: {
+    image: document.querySelector('#dp-template-manchester'),
+    filename: 'wots-2026-i-will-be-attending-manchester.png'
+  },
+  london: {
+    image: document.querySelector('#dp-template-london'),
+    filename: 'wots-2026-i-will-be-attending-london.png'
+  }
+};
+let selectedTemplate = 'abuja';
 let photo = null;
 let photoUrl = '';
 let baseScale = 1;
@@ -21,8 +37,11 @@ let dragging = false;
 let pointerX = 0;
 let pointerY = 0;
 
-template.src = new URL('./assets/attending-template.png', import.meta.url).href;
-template.addEventListener('load', draw);
+Object.entries(templates).forEach(([key, entry]) => {
+  entry.image.addEventListener('load', () => {
+    if (key === selectedTemplate) draw();
+  });
+});
 
 function displaySize() {
   if (!photo) return { width: 0, height: 0 };
@@ -39,7 +58,8 @@ function clampPosition() {
 }
 
 function draw() {
-  if (!context || !template.complete) return;
+  const template = templates[selectedTemplate].image;
+  if (!context || !template?.complete || !template.naturalWidth) return;
   context.clearRect(0, 0, canvas.width, canvas.height);
   context.drawImage(template, 0, 0, canvas.width, canvas.height);
   if (!photo) return;
@@ -87,6 +107,17 @@ upload?.addEventListener('change', () => {
   });
   nextPhoto.addEventListener('error', () => { status.textContent = 'That image could not be opened. Please try another.'; });
   nextPhoto.src = photoUrl;
+});
+
+templateInputs.forEach(input => {
+  input.addEventListener('change', () => {
+    if (!input.checked || !templates[input.value]) return;
+    selectedTemplate = input.value;
+    const locationName = selectedTemplate.charAt(0).toUpperCase() + selectedTemplate.slice(1);
+    templateCaption.textContent = `Previewing: ${locationName}`;
+    status.textContent = `${locationName} design selected.`;
+    draw();
+  });
 });
 
 zoomInput?.addEventListener('input', () => {
@@ -144,7 +175,7 @@ downloadButton?.addEventListener('click', () => {
     }
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
-    link.download = 'wots-2026-i-will-be-attending.png';
+    link.download = templates[selectedTemplate].filename;
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
     status.textContent = 'Your design has been downloaded.';
@@ -152,3 +183,4 @@ downloadButton?.addEventListener('click', () => {
 });
 
 setReady(false);
+draw();

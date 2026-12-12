@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#120706" />
+  <meta name="description" content="Create a personalised Wind of the Spirit moment using your photo, a WOTS design and stickers." />
+  <link rel="icon" type="image/png" href="assets/wots-color.png" />
+  <title>Create a Moment — Wind of the Spirit 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=DM+Sans:wght@400;700&family=Oswald:wght@500;700&family=Pacifico&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="moments.css" />
+  <script type="module" src="script.js"></script>
+  <script type="module" src="moments.js"></script>
+</head>
+<body class="moments-page">
+  <a class="skip-link" href="#moment-main">Skip to creator</a>
+  <header class="site-header scrolled" id="header">
+    <a class="brand" href="index.html" aria-label="Supernatural Life Church home"><img src="assets/slc-global-white.png" alt="SLC Global"></a>
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <a href="index.html#about">About</a><a href="index.html#gallery">Gallery</a><a href="index.html#buses">Bus Routes</a><a href="watch-centers.html">Watch Centers</a><a href="attending.html">Create DP</a><a href="moments.html" aria-current="page">Moments</a>
+    </nav>
+    <a class="event-brand" href="index.html" aria-label="Wind of the Spirit 2026"><img src="assets/wots-light.png" alt="Wind of the Spirit"></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span class="sr-only">Menu</span></button>
+  </header>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+    <a href="index.html#about">About</a><a href="index.html#gallery">Gallery</a><a href="index.html#buses">Bus Routes</a><a href="watch-centers.html">Watch Centers</a><a href="attending.html">Create DP</a><a href="moments.html" aria-current="page">Moments</a>
+  </nav>
+
+  <main id="moment-main" class="moment-main">
+    <section class="moment-hero">
+      <h1>Make your<br><em>WOTS moment.</em></h1>
+      <p>Choose a photo, find your design, add a personal touch and share it—all on your device.</p>
+      <div class="moment-hero-actions"><a href="#creator">Create a photo</a><a href="video-moments.html">Record a video</a></div>
+    </section>
+
+    <section class="moment-creator" id="creator" aria-label="WOTS moment creator">
+      <div class="moment-stage">
+        <div class="moment-canvas-shell" id="canvas-shell">
+          <canvas id="moment-canvas" width="1080" height="1920" aria-label="Preview of your WOTS moment"></canvas>
+          <span class="moment-canvas-badge" id="canvas-badge">Story · Evidence Is Me</span>
+        </div>
+        <p class="moment-stage-hint" id="stage-hint">Add a photo to begin. Drag the canvas to reposition it.</p>
+      </div>
+
+      <div class="moment-panel">
+        <div class="moment-progress" aria-label="Creator progress">
+          <button type="button" class="active" data-step-target="photo"><span>1</span>Photo</button>
+          <button type="button" data-step-target="vibe"><span>2</span>Design</button>
+          <button type="button" data-step-target="decorate"><span>3</span>Decorate</button>
+          <button type="button" data-step-target="share"><span>4</span>Share</button>
+        </div>
+
+        <section class="moment-step active" data-step="photo" aria-labelledby="photo-step-title">
+          <h2 id="photo-step-title">Snap your moment.</h2>
+          <p>Take a photo or upload one. It stays on this device.</p>
+          <div class="moment-photo-actions">
+            <button type="button" id="open-camera">Take photo</button>
+            <label for="moment-upload">Upload photo</label>
+            <input id="moment-upload" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          </div>
+          <div class="moment-photo-adjust" id="photo-adjust" aria-disabled="true">
+            <label for="photo-zoom"><span>Photo zoom</span><output id="photo-zoom-value">100%</output></label>
+            <input id="photo-zoom" type="range" min="0.2" max="4" step="0.01" value="1" disabled>
+            <div class="photo-presets"><button type="button" id="photo-fit" disabled>Fit whole photo</button><button type="button" id="photo-cover" disabled>Fill frame</button></div>
+            <button type="button" id="photo-reset" disabled>Reset photo position</button>
+          </div>
+          <button class="moment-next" type="button" data-next="vibe" disabled>Choose a design</button>
+        </section>
+
+        <section class="moment-step" data-step="vibe" aria-labelledby="vibe-step-title" hidden>
+          <h2 id="vibe-step-title">Choose your vibe.</h2>
+          <p>Your photo is already inside every design.</p>
+          <div class="format-toggle" role="group" aria-label="Image format">
+            <button type="button" class="active" data-format="story">Story <small>9:16</small></button>
+            <button type="button" data-format="post">Post <small>4:5</small></button>
+          </div>
+          <div class="template-list" role="radiogroup" aria-label="Moment designs">
+            <button type="button" class="template-option active" data-template="we-are-here" role="radio" aria-checked="true"><img src="assets/moments/we-are-here-post.png" alt=""><span><strong>We Are Here</strong><small>Mark the moment together.</small></span></button>
+            <button type="button" class="template-option" data-template="we-attended" role="radio" aria-checked="false"><img src="assets/moments/we-attended-post.png" alt=""><span><strong>We Attended</strong><small>WOTS 6.0 was a moment.</small></span></button>
+            <button type="button" class="template-option" data-template="no-limits-event" role="radio" aria-checked="false"><img src="assets/moments/no-limits-event-post.png" alt=""><span><strong>My God Does Not Do Limits</strong><small>Possibility has no ceiling.</small></span></button>
+            <button type="button" class="template-option" data-template="god-options" role="radio" aria-checked="false"><img src="assets/moments/god-options-post.png" alt=""><span><strong>God Is Never Out of Options</strong><small>There is always a way with God.</small></span></button>
+            <button type="button" class="template-option" data-template="possibilities-good" role="radio" aria-checked="false"><img src="assets/moments/possibilities-good-post.png" alt=""><span><strong>Possibilities Look Good on Me</strong><small>Wear the evidence boldly.</small></span></button>
+            <button type="button" class="template-option" data-template="possibility-lives" role="radio" aria-checked="false"><img src="assets/moments/possibility-lives-post.png" alt=""><span><strong>Possibility Lives Here</strong><small>A declaration for this moment.</small></span></button>
+            <button type="button" class="template-option" data-template="walking-testimony" role="radio" aria-checked="false"><img src="assets/moments/walking-testimony-post.png" alt=""><span><strong>I Am a Walking Testimony</strong><small>Let the evidence speak.</small></span></button>
+          </div>
+          <button class="moment-next" type="button" data-next="decorate">Use this design</button>
+        </section>
+
+        <section class="moment-step" data-step="decorate" aria-labelledby="decorate-step-title" hidden>
+          <h2 id="decorate-step-title">Make it yours.</h2>
+          <p>Add a sticker or short caption. Drag stickers and the caption directly on the preview.</p>
+          <div class="sticker-tray" aria-label="Available stickers">
+            <button type="button" data-sticker="no-limits"><img src="assets/moments/sticker-no-limits.png" alt="My God does not do limits"></button>
+            <button type="button" data-sticker="evidence"><img src="assets/moments/sticker-evidence.png" alt="The evidence is me"></button>
+            <button type="button" data-sticker="possible"><img src="assets/moments/sticker-possible.png" alt="It is impossible for my God"></button>
+          </div>
+          <div class="sticker-controls" id="sticker-controls" aria-disabled="true">
+            <label for="sticker-size"><span>Sticker size</span><output id="sticker-size-value">100%</output></label>
+            <input id="sticker-size" type="range" min="0.35" max="1.8" step="0.01" value="1" disabled>
+            <label for="sticker-rotation"><span>Rotate</span><output id="sticker-rotation-value">0°</output></label>
+            <input id="sticker-rotation" type="range" min="-180" max="180" step="1" value="0" disabled>
+            <button type="button" id="remove-sticker" disabled>Remove selected sticker</button>
+          </div>
+          <label class="caption-field" for="moment-caption"><span>Caption</span><input id="moment-caption" type="text" maxlength="70" placeholder="Add a short caption"></label>
+          <div class="caption-controls">
+            <label for="caption-font"><span>Font</span><select id="caption-font">
+              <option value="Anton">Anton</option>
+              <option value="Bebas Neue">Bebas Neue</option>
+              <option value="Oswald">Oswald</option>
+              <option value="DM Sans">DM Sans</option>
+              <option value="Playfair Display">Playfair Display</option>
+              <option value="Pacifico">Pacifico</option>
+            </select></label>
+            <label for="caption-size"><span>Text size</span><output id="caption-size-value">100%</output></label>
+            <input id="caption-size" type="range" min="0.55" max="1.8" step="0.01" value="1">
+            <label for="caption-x"><span>Horizontal position</span><output id="caption-x-value">50%</output></label>
+            <input id="caption-x" type="range" min="0" max="1" step="0.01" value="0.5">
+            <label for="caption-y"><span>Vertical position</span><output id="caption-y-value">88%</output></label>
+            <input id="caption-y" type="range" min="0" max="1" step="0.01" value="0.88">
+            <button type="button" id="remove-caption" disabled>Remove caption</button>
+          </div>
+          <div class="caption-colors" role="group" aria-label="Caption colour">
+            <button class="active" type="button" data-color="#ffffff" aria-label="White caption"></button>
+            <button type="button" data-color="#ffcc00" aria-label="Gold caption"></button>
+            <button type="button" data-color="#ff3b21" aria-label="Red caption"></button>
+            <button type="button" data-color="#160908" aria-label="Dark caption"></button>
+          </div>
+          <button class="moment-next" type="button" data-next="share">Finish my moment</button>
+        </section>
+
+        <section class="moment-step" data-step="share" aria-labelledby="share-step-title" hidden>
+          <h2 id="share-step-title">Your moment is ready.</h2>
+          <p>Download it or share it straight to supported apps on your device.</p>
+          <div class="moment-summary"><span id="summary-format">Story · 1080 × 1920</span><strong id="summary-template">Evidence Is Me</strong></div>
+          <button class="moment-download" id="moment-download" type="button">Save image</button>
+          <button class="moment-share" id="moment-share" type="button">Share image</button>
+          <button class="moment-again" id="moment-again" type="button">Create another moment</button>
+          <p class="moment-status" id="moment-status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="camera-dialog" id="camera-dialog" hidden>
+    <div class="camera-backdrop" data-close-camera></div>
+    <section class="camera-sheet" role="dialog" aria-modal="true" aria-labelledby="camera-title">
+      <div class="camera-heading"><div><p>Camera</p><h2 id="camera-title">Take your photo</h2></div><button type="button" class="camera-close" data-close-camera aria-label="Close camera">×</button></div>
+      <div class="camera-viewport"><video id="camera-preview" autoplay muted playsinline></video><div class="camera-loading" id="camera-loading">Waiting for camera permission…</div></div>
+      <p class="camera-status" id="camera-status" role="status" aria-live="polite">Allow camera access when your browser asks.</p>
+      <div class="camera-actions"><button type="button" id="switch-camera">Switch camera</button><button type="button" id="capture-photo" disabled>Capture photo</button></div>
+    </section>
+  </div>
+
+  <div class="moment-assets" aria-hidden="true">
+    <img id="template-we-are-here-story" src="assets/moments/we-are-here-story.png" alt="">
+    <img id="template-we-are-here-post" src="assets/moments/we-are-here-post.png" alt="">
+    <img id="template-we-attended-story" src="assets/moments/we-attended-story.png" alt="">
+    <img id="template-we-attended-post" src="assets/moments/we-attended-post.png" alt="">
+    <img id="template-no-limits-event-story" src="assets/moments/no-limits-event-story.png" alt="">
+    <img id="template-no-limits-event-post" src="assets/moments/no-limits-event-post.png" alt="">
+    <img id="template-god-options-story" src="assets/moments/god-options-story.png" alt="">
+    <img id="template-god-options-post" src="assets/moments/god-options-post.png" alt="">
+    <img id="template-possibilities-good-story" src="assets/moments/possibilities-good-story.png" alt="">
+    <img id="template-possibilities-good-post" src="assets/moments/possibilities-good-post.png" alt="">
+    <img id="template-possibility-lives-story" src="assets/moments/possibility-lives-story.png" alt="">
+    <img id="template-possibility-lives-post" src="assets/moments/possibility-lives-post.png" alt="">
+    <img id="template-walking-testimony-story" src="assets/moments/walking-testimony-story.png" alt="">
+    <img id="template-walking-testimony-post" src="assets/moments/walking-testimony-post.png" alt="">
+    <img id="sticker-image-no-limits" src="assets/moments/sticker-no-limits.png" alt="">
+    <img id="sticker-image-evidence" src="assets/moments/sticker-evidence.png" alt="">
+    <img id="sticker-image-possible" src="assets/moments/sticker-possible.png" alt="">
+  </div>
+</body>
+</html>
